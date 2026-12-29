@@ -22,7 +22,56 @@
         }
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "schema",
+          "planId",
+          "correlationId",
+          "operationId",
+          "skillId",
+          "executionMode",
+          "target",
+          "finding",
+          "bindings",
+          "effect",
+          "idempotencyKey",
+          "requiredGrantBindings",
+          "planDigest",
+          "llmAuthority"
+        ],
+        "properties": {
+          "$schema": {"type": "string"},
+          "schema": {"type": "string"},
+          "planId": {"type": "string"},
+          "correlationId": {"type": "string"},
+          "operationId": {"type": "string"},
+          "skillId": {"type": "string"},
+          "executionMode": {"type": "string"},
+          "target": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "finding": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "bindings": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "effect": {
+            "type": "object",
+            "additionalProperties": {"type": ["string", "number", "boolean", "array", "object", "null"]}
+          },
+          "idempotencyKey": {"type": "string"},
+          "requiredGrantBindings": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "planDigest": {"type": "string"},
+          "llmAuthority": {"type": "string"}
+        }
       }
     },
     {
@@ -60,7 +109,27 @@
         "properties": {}
       },
       "outputSchema": {
-        "type": "object"
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "code",
+            "errorClass",
+            "errorRef",
+            "reaction",
+            "resolution",
+            "retryable"
+          ],
+          "properties": {
+            "code": {"type": "string"},
+            "errorClass": {"type": "string"},
+            "errorRef": {"type": "string"},
+            "reaction": {"type": "string"},
+            "resolution": {"type": "string"},
+            "retryable": {"type": "boolean"}
+          }
+        }
       }
     },
     {
