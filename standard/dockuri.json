@@ -1,0 +1,87 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "wellmanifest-skills",
+  "repository": "https://github.com/wellmanifest/skills",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "skills_validate_plan",
+      "name": "skills_validate_plan",
+      "uri": "proc://wellmanifest-skills/execution/plan/validate/v1",
+      "desc": "Validate a skill execution plan document against the closed v1 contract.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/execution_conformance.py:validate_plan",
+      "tags": ["skills", "execution", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "skills_validate_profile",
+      "name": "skills_validate_profile",
+      "uri": "proc://wellmanifest-skills/operation-profile/validate/v1",
+      "desc": "Validate a skill operation profile document against the closed v1 contract.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/operation_profile_conformance.py:validate_profile",
+      "tags": ["skills", "profile", "validate"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {"type": "object"}
+        }
+      },
+      "outputSchema": {
+        "type": "null"
+      }
+    },
+    {
+      "id": "skills_load_error_catalog",
+      "name": "skills_load_error_catalog",
+      "uri": "proc://wellmanifest-skills/execution/errors/catalog/v1",
+      "desc": "Load and validate the built-in skill execution error catalog.",
+      "effects": ["read"],
+      "runtimeRef": "standard/execution_errors.py:load_error_catalog",
+      "tags": ["skills", "errors", "read"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [],
+        "properties": {}
+      },
+      "outputSchema": {
+        "type": "object"
+      }
+    },
+    {
+      "id": "skills_canonical_digest",
+      "name": "skills_canonical_digest",
+      "uri": "proc://wellmanifest-skills/io/canonical-digest/v1",
+      "desc": "Compute the deterministic canonical SHA-256 digest for a JSON value.",
+      "effects": ["pure"],
+      "runtimeRef": "standard/skill_io.py:canonical_digest",
+      "tags": ["skills", "digest", "pure"],
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["value"],
+        "properties": {
+          "value": {}
+        }
+      },
+      "outputSchema": {
+        "type": "string"
+      }
+    }
+  ]
+}
